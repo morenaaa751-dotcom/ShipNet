@@ -23,7 +23,6 @@ ShipNet is a postal management system developed in Java that allows post office 
 Post office clerks use the program to register shipments, calculate their prices, update delivery statuses, track shipments using tracking numbers and view all registered shipments.
 
 ## Classes
-## Project Classes
 
 | Class | What it is responsible for |
 |---|---|
