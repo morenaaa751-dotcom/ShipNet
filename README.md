@@ -1,5 +1,5 @@
 
-# Project card
+# PROJECT CARD
 
 ## Team
 
@@ -23,24 +23,30 @@ ShipNet is a postal management system developed in Java that allows post office 
 Post office clerks use the program to register shipments, calculate their prices, update delivery statuses, track shipments using tracking numbers and view all registered shipments.
 
 ## Classes
+## Project Classes
 
-| Class | What it is responsible for, in one sentence |
-|-------|---------------------------------------------|
-| `Shipment` (abstract) | Stores common shipment information, including tracking number, sender, recipient, weight and status. |
-| `PostOffice` | Manages the shipment list and handles shipment registration, status updates and tracking. |
-| `Letter` | Extends Shipment and calculates the price based on weight and registered-mail fee. |
-| `Parcel` | Extends Shipment and calculates the price based on weight, size and fragile surcharge. |
-| `Customer` | Stores customer information, including name, address and phone number. |
+| Class | What it is responsible for |
+|---|---|
+| `Customer` | Stores customer information, such as ID, name, phone number and address. |
+| `Address` | Stores the city, street and building number of a customer or shipment. |
+| `Courier` | Stores courier information and manages their availability for deliveries. |
+| `Shipment` (abstract) | Stores common shipment details, such as tracking number, sender, recipient, weight and delivery status. |
+| `Letter` | Extends Shipment and calculates the delivery price for letters based on their weight and registered-mail fee. |
+| `Parcel` | Extends Shipment and calculates the delivery price for parcels based on their weight, size and fragile-package fee. |
+| `PostOffice` | Manages customers, couriers and shipments, including registration, tracking and status updates. |
+| `ConsoleMenu` | Displays the program menu and allows employees to choose different operations. |
+| `Main` | Starts the program and connects the main system components. |
+| `ShipmentStatus` (enum) | Defines the possible shipment statuses, such as registered, in transit, out for delivery and delivered. |
 
 ## Relationships
 
-- **Hierarchy:** Abstract class `Shipment` with subclasses `Letter` and `Parcel`. The method each subclass does differently: `calculatePrice()`. Letter calculates its price using weight and a registered-mail fee, while Parcel considers weight, size and a fragile surcharge.
+- **Inheritance:** Abstract class `Shipment` has two subclasses, `Letter` and `Parcel`. Both implement `calculatePrice()` differently. Letter calculates its price based on weight and a registered-mail fee, while Parcel considers weight, size and a fragile-package surcharge.
 
-- **Owns a list:** `PostOffice` holds a list of `Shipment` objects and is the only class that adds, removes or updates items in that list.
+- **Ownership:** `PostOffice` holds a list of `Shipment` objects and is responsible for adding, removing and updating shipments in that list.
 
-- **Enum:** `ServiceLevel` with the constants `STANDARD`, `EXPRESS` and `OVERNIGHT`, each carrying a price multiplier and estimated delivery days.
+- **Enum – `ServiceLevel`:** Defines the available delivery services: `STANDARD`, `EXPRESS` and `OVERNIGHT`. Each service has a price multiplier and estimated delivery time in days.
 
-- **Enum:** `ShipmentStatus` with the constants `REGISTERED`, `IN_TRANSIT`, `OUT_FOR_DELIVERY`, `DELIVERED` and `RETURNED`, each carrying a display label.
+- **Enum – `ShipmentStatus`:** Defines the possible shipment statuses: `REGISTERED`, `IN_TRANSIT`, `OUT_FOR_DELIVERY`, `DELIVERED` and `RETURNED`. Each status has a display label.
 
 ## Menu
 
@@ -52,7 +58,7 @@ Post office clerks use the program to register shipments, calculate their prices
 
 ## Sprint 2
 
-The program will be extended to save all registered shipments to a file and load them automatically when the program starts.
+The program will allow employees to register customers and shipments, assign couriers, calculate delivery prices and update shipment statuses.
 
 ## Who builds what first
 
