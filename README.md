@@ -3,7 +3,7 @@
 
 ## Team
 
-**Team name:** Parcel Pointers
+**Team name:** NEX 
 
 | Name | GitHub username |
 |------|-----------------|
