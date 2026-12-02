@@ -7,8 +7,8 @@
 
 | Name | GitHub username |
 |------|-----------------|
-| Morena | [Add GitHub username] |
-| Melisa | [Add GitHub username] |
+| Morena | [Morena Dokolli]|
+| Melisa | [Meli0122] |
 
 **Repository:** https://github.com/morenaa751-dotcom/ShipNet
 
