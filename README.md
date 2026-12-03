@@ -3,12 +3,13 @@
 
 ## Team
 
-**Team name:** NEX 
+**Team name:** NEX (Next step in technology)
 
 | Name | GitHub username |
 |------|-----------------|
 | Morena | morenaaa751-dotcom|
 | Melisa | Meli0122 |
+| Helios |          |
 
 **Repository:** https://github.com/morenaa751-dotcom/ShipNet
 
@@ -63,5 +64,6 @@ The program will allow employees to register customers and shipments, assign cou
 
 | Member | The part they build first |
 |--------|---------------------------|
-| Morena | `Customer`, `PostOffice` and `ShipmentStatus`. |
-| Melisa | `Shipment` (abstract), `Letter`, `Parcel` and `ServiceLevel`. |
+| Morena | `Customer`, `PostOffice`  |
+| Melisa | `Shipment` (abstract), `Letter`, `Parcel`  |
+| Helios | `ShipmentStatus`and `ServiceLevel`. |
