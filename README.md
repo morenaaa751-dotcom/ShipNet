@@ -67,3 +67,30 @@ The program will allow employees to register customers and shipments, assign cou
 | Morena | `Customer`, `PostOffice`  |
 | Melisa | `Shipment` (abstract), `Letter`, `Parcel`  |
 | Helios | `ShipmentStatus`and `ServiceLevel`. |
+## Class Diagram
+
+```mermaid
+classDiagram
+    Shipment <|-- Letter
+    Shipment <|-- Parcel
+    PostOffice o-- Shipment
+    PostOffice o-- Customer
+    PostOffice o-- Courier
+    Customer --> Address
+    Shipment --> Customer : sender, recipient
+    Shipment --> ShipmentStatus
+    Shipment --> ServiceLevel
+    ConsoleMenu --> PostOffice
+    Main ..> PostOffice
+    Main ..> ConsoleMenu
+    class Shipment {
+        <<abstract>>
+        +calculatePrice() double
+    }
+    class ShipmentStatus {
+        <<enumeration>>
+    }
+    class ServiceLevel {
+        <<enumeration>>
+    }
+```
