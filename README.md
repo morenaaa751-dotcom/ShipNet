@@ -83,14 +83,102 @@ classDiagram
     ConsoleMenu --> PostOffice
     Main ..> PostOffice
     Main ..> ConsoleMenu
+
+    class Customer {
+        -String id
+        -String name
+        -String phone
+        -Address address
+        +getId() String
+        +getName() String
+        +setPhone(String phone) void
+        +setAddress(Address address) void
+    }
+    class Address {
+        -String city
+        -String street
+        -String buildingNumber
+        +getCity() String
+        +getStreet() String
+        +getBuildingNumber() String
+    }
+    class Courier {
+        -String id
+        -String name
+        -boolean available
+        +getName() String
+        +isAvailable() boolean
+        +setAvailable(boolean available) void
+    }
     class Shipment {
         <<abstract>>
+        -String trackingNumber
+        -Customer sender
+        -Customer recipient
+        -double weight
+        -ServiceLevel serviceLevel
+        -ShipmentStatus status
+        +getTrackingNumber() String
+        +getStatus() ShipmentStatus
+        +updateStatus(ShipmentStatus status) void
+        +calculatePrice()* double
+        +equals(Object other) boolean
+        +hashCode() int
+    }
+    class Letter {
+        -boolean registered
+        +isRegistered() boolean
         +calculatePrice() double
+    }
+    class Parcel {
+        -double size
+        -boolean fragile
+        +isFragile() boolean
+        +calculatePrice() double
+    }
+    class PostOffice {
+        -List~Shipment~ shipments
+        -List~Customer~ customers
+        -List~Courier~ couriers
+        +addCustomer(Customer customer) void
+        +addCourier(Courier courier) void
+        +registerShipment(Shipment shipment) void
+        +findShipment(String trackingNumber) Shipment
+        +updateStatus(String trackingNumber, ShipmentStatus status) boolean
+        +getShipments() List~Shipment~
+        +filterByStatus(ShipmentStatus status) List~Shipment~
+    }
+    class ConsoleMenu {
+        -PostOffice postOffice
+        -Scanner scanner
+        +start() void
+        -registerShipment() void
+        -showPrice() void
+        -updateStatus() void
+        -trackShipment() void
+        -listShipments() void
+    }
+    class Main {
+        +main(String[] args)$ void
     }
     class ShipmentStatus {
         <<enumeration>>
+        REGISTERED
+        IN_TRANSIT
+        OUT_FOR_DELIVERY
+        DELIVERED
+        RETURNED
+        -String label
+        +getLabel() String
     }
     class ServiceLevel {
         <<enumeration>>
+        STANDARD
+        EXPRESS
+        OVERNIGHT
+        -double priceMultiplier
+        -int deliveryDays
+        +getPriceMultiplier() double
+        +getDeliveryDays() int
     }
 ```
