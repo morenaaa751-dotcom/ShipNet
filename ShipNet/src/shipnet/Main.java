@@ -12,7 +12,7 @@ public class Main {
 
     public static void main(String[] args) {
         PostOffice postOffice = new PostOffice("ShipNet Central Post Office");
-        SampleData.populate(postOffice);
+        SampleData.load(postOffice);
         new ShipNetConsole(postOffice).run();
     }
 }
