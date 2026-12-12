@@ -5,8 +5,8 @@ import shipnet.model.*;
 
 public class SampleData {
     public static void load(PostOffice office) {
-        Address a1 = new Address("Rruga e Durresit 10", "Tirana", "Albania");
-        Address a2 = new Address("Rruga Kole Idromeno 5", "Shkoder", "Albania");
+        Address a1 = new Address("Rruga e Durresit 10", "Tirana","1001", "Albania");
+        Address a2 = new Address("Rruga Kole Idromeno 5", "Shkoder", "4001", "Albania");
 
         Customer c1 = new Customer(1, "Arta Hoxha", "+355 69 123 4567", a1);
         Customer c2 = new Customer(2, "Erion Kola", "+355 68 234 5678", a2);
