@@ -32,20 +32,31 @@ public class PostOffice {
     public List<Courier> getCouriers() { return new ArrayList<>(couriers); }
     public List<Shipment> getShipments() { return new ArrayList<>(shipments); }
 
-    public Shipment registerLetter(Customer sender, Customer receiver, ServiceLevel level, int weight) {
-        checkCustomers(sender, receiver);
-        Shipment shipment = new Letter(makeNumber(), sender, receiver, level, weight);
-        shipments.add(shipment);
-        return shipment;
-    }
+  public Shipment registerLetter(Customer sender, Customer receiver,
+        ServiceLevel level, int weight, boolean certified) {
 
-    public Shipment registerParcel(Customer sender, Customer receiver, ServiceLevel level,
-                                    double weight, boolean fragile) {
-        checkCustomers(sender, receiver);
-        Shipment shipment = new Parcel(makeNumber(), sender, receiver, level, weight, fragile);
-        shipments.add(shipment);
-        return shipment;
-    }
+    checkCustomers(sender, receiver);
+
+    Shipment shipment = new Letter(
+            makeNumber(), sender, receiver, level, weight, certified);
+
+    shipments.add(shipment);
+    return shipment;
+}
+
+  public Shipment registerParcel(Customer sender, Customer receiver,
+        ServiceLevel level, double weight, int length,
+        int width, int height, boolean fragile) {
+
+    checkCustomers(sender, receiver);
+
+    Shipment shipment = new Parcel(
+            makeNumber(), sender, receiver, level,
+            weight, length, width, height, fragile);
+
+    shipments.add(shipment);
+    return shipment;
+}
 
     public Shipment findShipment(String number) {
         for (Shipment shipment : shipments)
@@ -56,7 +67,7 @@ public class PostOffice {
 
     public Courier findCourier(String id) {
         for (Courier courier : couriers)
-            if (courier.getId().equalsIgnoreCase(id)) return courier;
+           if (courier.getCourierId().equalsIgnoreCase(id)) return courier;
         throw new IllegalArgumentException("Courier not found.");
     }
 
