@@ -16,7 +16,7 @@ public class SampleData {
         office.addCourier(new Courier("C01", "Dritan Leka"));
         office.addCourier(new Courier("C02", "Sara Marku"));
 
-        office.registerLetter(c1, c2, ServiceLevel.STANDARD, 100);
-        office.registerParcel(c2, c1, ServiceLevel.EXPRESS, 3.5, true);
+        office.registerLetter(c1, c2, ServiceLevel.STANDARD, 100, false);
+      office.registerParcel(c2, c1, ServiceLevel.EXPRESS, 3.5, 30, 20, 15, true);
     }
 }
