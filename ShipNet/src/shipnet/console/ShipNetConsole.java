@@ -57,26 +57,50 @@ public class ShipNetConsole {
     }
 
     private void registerLetter() {
-        Customer sender = chooseCustomer("Sender ID: ");
-        Customer receiver = chooseCustomer("Receiver ID: ");
-        ServiceLevel level = chooseLevel();
-        System.out.print("Weight in grams: ");
-        int weight = Integer.parseInt(input.nextLine());
-        Shipment s = office.registerLetter(sender, receiver, level, weight);
-        System.out.println("Registered. Tracking number: " + s.getTrackingNumber());
-    }
+    Customer sender = chooseCustomer("Sender ID: ");
+    Customer receiver = chooseCustomer("Receiver ID: ");
+    ServiceLevel level = chooseLevel();
 
-    private void registerParcel() {
-        Customer sender = chooseCustomer("Sender ID: ");
-        Customer receiver = chooseCustomer("Receiver ID: ");
-        ServiceLevel level = chooseLevel();
-        System.out.print("Weight in kg: ");
-        double weight = Double.parseDouble(input.nextLine());
-        System.out.print("Fragile? (yes/no): ");
-        boolean fragile = input.nextLine().equalsIgnoreCase("yes");
-        Shipment s = office.registerParcel(sender, receiver, level, weight, fragile);
-        System.out.println("Registered. Tracking number: " + s.getTrackingNumber());
-    }
+    System.out.print("Weight in grams: ");
+    int weight = Integer.parseInt(input.nextLine());
+
+    System.out.print("Certified? (yes/no): ");
+    boolean certified = input.nextLine().equalsIgnoreCase("yes");
+
+    Shipment s = office.registerLetter(
+            sender, receiver, level, weight, certified);
+
+    System.out.println("Registered. Tracking number: "
+            + s.getTrackingNumber());
+}
+
+   private void registerParcel() {
+    Customer sender = chooseCustomer("Sender ID: ");
+    Customer receiver = chooseCustomer("Receiver ID: ");
+    ServiceLevel level = chooseLevel();
+
+    System.out.print("Weight in kg: ");
+    double weight = Double.parseDouble(input.nextLine());
+
+    System.out.print("Length in cm: ");
+    int length = Integer.parseInt(input.nextLine());
+
+    System.out.print("Width in cm: ");
+    int width = Integer.parseInt(input.nextLine());
+
+    System.out.print("Height in cm: ");
+    int height = Integer.parseInt(input.nextLine());
+
+    System.out.print("Fragile? (yes/no): ");
+    boolean fragile = input.nextLine().equalsIgnoreCase("yes");
+
+    Shipment s = office.registerParcel(
+            sender, receiver, level, weight,
+            length, width, height, fragile);
+
+    System.out.println("Registered. Tracking number: "
+            + s.getTrackingNumber());
+}
 
     private void trackShipment() {
         System.out.print("Tracking number: ");
