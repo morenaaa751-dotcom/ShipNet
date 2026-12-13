@@ -9,7 +9,7 @@
 | Melisa Dashja | [Melii012](https://github.com/Melii012) |
 | Helios | — |
 
-**Repository:** [ShipNet](https://github.com/morenaaa751-dotcom/ShipNet)
+**Repository:** (https://github.com/morenaaa751-dotcom/ShipNet)
 
 ---
 
