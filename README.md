@@ -77,8 +77,8 @@ The finished program will include more complete shipment management, improved va
 
 | Member | The part they build first |
 |---|---|
-| Morena Dokolli | `Customer` and `Address` classes |
-| Melisa Dashja | `Shipment`, `Letter` and `Parcel` classes |
+| Morena Dokolli | `Customer`, `Address` and `Courier` classes |
+| Melisa Dashja | `Shipment`, `Letter` and `Parcel`, `ShipmentStatus` classes |
 | Helios | `PostOffice` and `ServiceLevel`  |
 
 ---
